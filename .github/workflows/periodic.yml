@@ -27,6 +27,13 @@ jobs:
         sudo apt-get install universal-ctags
     - name: Checkout
       uses: actions/checkout@v1
+    - name: Cache Cargo dependencies
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+        key: ${{ runner.os }}-cargo-${{ matrix.rust }}-${{ hashFiles('Cargo.lock') }}
     - name: git submodule init
       run: |
         git submodule init
